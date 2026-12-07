@@ -2,6 +2,7 @@ const {
   isDevNetwork,
   isEthereumMainnet,
   isArbitrumOne,
+  isArbitrumSepolia,
   isPolygonZkEvm,
   isBaseNetwork,
   isMantleNetwork,

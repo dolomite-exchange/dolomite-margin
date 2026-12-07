@@ -109,6 +109,26 @@ module.exports = {
       confirmations: 0,
       disableConfirmationListener: true,
     },
+    arbitrum_sepolia: {
+      network_id: '421614',
+      provider: () => {
+        return new HDWalletProvider({
+          privateKeys: [process.env.DEPLOYER_PRIVATE_KEY],
+          providerOrUrl: process.env.ARBITRUM_SEPOLIA_RPC_URL,
+        });
+      },
+      gasPrice: 30000000, // 0.03 gwei
+      gas: 25000000,
+      timeoutBlocks: 5000,
+      networkCheckTimeout: 120000,
+      confirmations: 0,
+      disableConfirmationListener: true,
+      verify: {
+        apiUrl: 'https://api.etherscan.io/v2/api?chainid=421614',
+        apiKey: process.env.ETHERSCAN_API_KEY,
+        explorerUrl: 'https://sepolia.arbiscan.io/address',
+      },
+    },
     base: {
       network_id: '8453',
       provider: () => {

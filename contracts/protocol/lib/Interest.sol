@@ -136,12 +136,12 @@ library Interest {
         if (input.sign) {
             return Types.Wei({
                 sign: true,
-                value: inputValue.getPartialRoundHalfUp(index.supply, BASE)
+                value: inputValue.getPartial(index.supply, BASE)
             });
         } else {
             return Types.Wei({
                 sign: false,
-                value: inputValue.getPartialRoundHalfUp(index.borrow, BASE)
+                value: inputValue.getPartialRoundUp(index.borrow, BASE)
             });
         }
     }
@@ -160,12 +160,12 @@ library Interest {
         if (input.sign) {
             return Types.Par({
                 sign: true,
-                value: input.value.getPartialRoundHalfUp(BASE, index.supply).to128()
+                value: input.value.getPartial(BASE, index.supply).to128()
             });
         } else {
             return Types.Par({
                 sign: false,
-                value: input.value.getPartialRoundHalfUp(BASE, index.borrow).to128()
+                value: input.value.getPartialRoundUp(BASE, index.borrow).to128()
             });
         }
     }

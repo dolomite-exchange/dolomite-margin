@@ -21,6 +21,7 @@
  */
 
 const {
+  isArbitrumSepolia,
   isDevNetwork,
   isDocker,
   isPolygonZkEvm,
@@ -88,12 +89,13 @@ async function setupProtocol(deployer, network) {
     return;
   }
   if (
-    isMantleNetwork(network) ||
+    isArbitrumSepolia(network) ||
     isBeraNetwork(network) ||
     isBnbNetwork(network) ||
     isBotanixNetwork(network) ||
     isEthereumNetwork(network) ||
     isInk(network) ||
+    isMantleNetwork(network) ||
     isSepolia(network) ||
     isSuperSeed(network) ||
     isXLayerNetwork(network)

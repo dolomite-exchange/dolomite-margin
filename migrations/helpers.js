@@ -76,6 +76,11 @@ function isArbitrumOne(network) {
   return network === 'arbitrum_one';
 }
 
+function isArbitrumSepolia(network) {
+  verifyNetwork(network);
+  return network === 'arbitrum_sepolia';
+}
+
 function isBase(network) {
   verifyNetwork(network);
   return network === 'base';
@@ -144,6 +149,9 @@ function getChainId(network) {
   }
   if (isArbitrumOne(network)) {
     return 42161;
+  }
+  if (isArbitrumSepolia(network)) {
+    return 421614;
   }
   if (isBase(network)) {
     return 8453;
@@ -244,7 +252,8 @@ function verifyNetwork(network) {
 
 function getDelayedMultisigAddress(network) {
   if (
-    isArbitrumNetwork(network) ||
+    isArbitrumOne(network) ||
+    isArbitrumSepolia(network) ||
     isBaseNetwork(network) ||
     isBeraNetwork(network) ||
     isBnbNetwork(network) ||
@@ -274,6 +283,7 @@ function getChainlinkSequencerUptimeFeed(network, TestSequencerUptimeFeedAggrega
   } else if (isBase(network)) {
     return '0xBCF85224fc0756B9Fa45aA7892530B47e10b6433';
   } else if (
+    isArbitrumSepolia(network) ||
     isBotanixNetwork(network) ||
     isBeraNetwork(network) ||
     isBnbNetwork(network) ||
@@ -415,6 +425,7 @@ async function getContract(network, artifact) {
 module.exports = {
   isArbitrumNetwork,
   isArbitrumOne,
+  isArbitrumSepolia,
   isBase,
   isBaseNetwork,
   isBotanixNetwork,

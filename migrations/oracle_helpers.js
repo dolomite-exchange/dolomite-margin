@@ -1,6 +1,7 @@
 const {
   isDevNetwork,
   isArbitrumOne,
+  isArbitrumSepolia,
   isArbitrumNetwork,
   isBaseNetwork,
   isPolygonZkEvmNetwork,
@@ -134,6 +135,7 @@ function getChainlinkPriceOracleV1Params(network, tokens, aggregators) {
     const pairs = [[getWethAddress(network), getEthUsdAggregatorAddress(network), 18, ADDRESSES.ZERO]];
     return mapPairsToParams(pairs);
   } else if (
+    isArbitrumSepolia(network) ||
     isBeraNetwork(network) ||
     isBotanixNetwork(network) ||
     isBnbNetwork(network) ||

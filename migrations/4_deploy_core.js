@@ -27,7 +27,8 @@ const {
   getRiskParams,
   getChainlinkOracleSentinelGracePeriod,
   getChainlinkSequencerUptimeFeed,
-  isArbitrumNetwork,
+  isArbitrumOne,
+  isArbitrumSepolia,
   isPolygonZkEvmNetwork,
   isBaseNetwork,
   isMantleNetwork,
@@ -75,7 +76,8 @@ async function deployBaseProtocol(deployer, network) {
     dolomiteMargin = artifacts.require('TestDolomiteMargin');
     await dolomiteMargin.link('TestOperationImpl', OperationImpl.address);
   } else if (
-    isArbitrumNetwork(network) ||
+    isArbitrumOne(network) ||
+    isArbitrumSepolia(network) ||
     isBaseNetwork(network) ||
     isBeraNetwork(network) ||
     isBnbNetwork(network) ||

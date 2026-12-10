@@ -2,6 +2,8 @@ const { readFileSync, writeFileSync } = require('fs');
 const Web3 = require('web3');
 const { coefficientsToString, decimalToString } = require('../dist/src/lib/Helpers');
 
+let DEPLOYED_JSON_LOCK = Promise.resolve();
+
 // ============ Network Helper Functions ============
 
 async function setGlobalOperatorIfNecessary(dolomiteMargin, contractAddress) {
@@ -359,25 +361,36 @@ async function deployContractIfNecessary(artifacts, deployer, network, artifact,
       if ((await web3.eth.getCode(contractAddress)) === '0x') {
         const result = await CREATE3Factory.deploy(salt, code);
         await sleep(2000);
-        if (!json[contractName]) {
-          json[contractName] = {};
-        }
         transactionHash = result.receipt.transactionHash;
       }
 
-      json = JSON.parse(readFileSync('migrations/deployed.json').toString());
-      if (!json[contractName][getChainId(network)] || !json[contractName][getChainId(network)].address) {
-        const data = {
-          links: artifact.links,
-          address: contractAddress,
-          transactionHash: transactionHash,
-        };
-        console.log('='.repeat(49 - contractName.length / 2), contractName, '='.repeat(49 - contractName.length / 2));
-        console.log(JSON.stringify(data, null, 2));
-        console.log('='.repeat(100));
-        json[contractName][getChainId(network)] = data;
-        writeFileSync('migrations/deployed.json', JSON.stringify(sortFileAndReturn(json), null, 2));
-      }
+      await DEPLOYED_JSON_LOCK;
+      // eslint-disable-next-line no-async-promise-executor
+      DEPLOYED_JSON_LOCK = new Promise(async (resolve) => {
+        try {
+          json = JSON.parse(readFileSync('migrations/deployed.json').toString());
+          if (!json[contractName]) {
+            json[contractName] = {};
+          }
+          if (!json[contractName][getChainId(network)] || !json[contractName][getChainId(network)].address) {
+            const data = {
+              links: JSON.parse(JSON.stringify(artifact.links)),
+              address: contractAddress,
+              transactionHash: transactionHash,
+            };
+            console.log('='.repeat(49 - contractName.length / 2), contractName, '='.repeat(49 - contractName.length / 2));
+            console.log(JSON.stringify(data, null, 2));
+            console.log('='.repeat(100));
+            json[contractName][getChainId(network)] = data;
+            writeFileSync('migrations/deployed.json', JSON.stringify(sortFileAndReturn(json), null, 2));
+          }
+        } catch (e) {
+          console.error(`Error writing to deployed.json for ${contractName}:`, e);
+        } finally {
+          resolve();
+        }
+      });
+      await DEPLOYED_JSON_LOCK;
 
       return await artifact.at(contractAddress);
     } else {
